@@ -4,6 +4,15 @@ import url from 'node:url'
 import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 
+// Função para obter caminho correto em produção
+const __dirname = path.dirname(url.fileURLToPath(import.meta.url))
+function getResourcePath(...paths) {
+  if (app.isPackaged) {
+    return path.join(process.resourcesPath, 'app', ...paths)
+  }
+  return path.join(__dirname, ...paths)
+}
+
 console.log('[FIREBASE] 📦 Iniciando imports do Firebase SDK...')
 try {
   var { initializeApp } = await import('firebase/app')
@@ -171,11 +180,11 @@ function createWindow() {
     frame: false,
     autoHideMenuBar: true,
     webPreferences: {
-      preload: path.join(process.cwd(), 'preload.cjs'),
+      preload: getResourcePath('preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
-      devTools: IS_DEV
+      devTools: true // Habilitar DevTools sempre (Ctrl+Shift+I ou F12)
     }
   })
 
@@ -202,15 +211,36 @@ function createWindow() {
 
   // Bloquear atalhos
   win.webContents.on('before-input-event', (event, input) => {
+    // Ctrl+Shift+I ou F12: Abrir DevTools (para debug)
+    if ((input.control && input.shift && input.key.toLowerCase() === 'i') || input.code === 'F12') {
+      win.webContents.openDevTools()
+      event.preventDefault()
+      return
+    }
+
     const blocked = (
       // Navegação
       (input.control || input.meta) && ['r', 't', 'n', 'l'].includes(input.key.toLowerCase()) ||
-      // DevTools / fullscreen toggle
-      ['F12', 'F11'].includes(input.code) ||
+      // fullscreen toggle
+      input.code === 'F11' ||
       // Encerramento
-      (input.alt && input.key === 'F4')
+      (input.alt && input.key === 'F4') ||
+      // Task switcher (parcial - não bloqueia 100%)
+      (input.control && input.alt && input.key.toLowerCase() === 'tab') ||
+      // Windows key combinations
+      input.key === 'Meta'
     )
     if (blocked) event.preventDefault()
+  })
+
+  // Recuperar foco agressivamente se perder
+  win.on('blur', () => {
+    setTimeout(() => {
+      if (win && !win.isDestroyed()) {
+        win.focus()
+        win.setAlwaysOnTop(true)
+      }
+    }, 100)
   })
 
   // Garantir que o BrowserView seja reposicionado ao redimensionar
@@ -227,7 +257,7 @@ function createWindow() {
   })
 
   // Carregar a shell inicial (lista de links)
-  win.loadURL(url.pathToFileURL(path.join(process.cwd(), 'index.html')).toString())
+  win.loadFile(getResourcePath('index.html'))
 
   // Abrir DevTools apenas em desenvolvimento
   if (IS_DEV) {
