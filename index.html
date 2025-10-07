@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browser de Provas</title>
+  <link rel="stylesheet" href="./public/tailwind.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900">
+  <!-- Navbar Preline/Flowbite Combo -->
+  <header class="sticky top-0 z-50 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 shadow-sm">
+    <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex items-center justify-between min-h-[5rem]">
+        <!-- Logo/Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center shadow-lg">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-slate-900 dark:text-slate-100">Browser de Provas</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Sistema de avaliação seguro</p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-4">
+          <!-- Dark Mode Toggle (Flowbite) -->
+          <button id="themeToggle" type="button" class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none focus:ring-4 focus:ring-slate-200 dark:focus:ring-slate-700 rounded-lg text-sm p-2.5">
+            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+
+          <!-- Voltar ao Menu Button (appears on step 4) -->
+          <button id="voltarMenuBtnHeader" class="hidden inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:ring-green-300 rounded-lg transition-all shadow-lg hover:shadow-green-500/50">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            Voltar ao Menu
+          </button>
+
+          <!-- End Button -->
+          <button id="endBtn" class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:ring-4 focus:ring-red-300 rounded-lg transition-all shadow-lg hover:shadow-red-500/50">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+            Encerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard -->
+  <div id="mainDashboard" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Stats Cards (Preline Grid) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+      <!-- Total Card -->
+      <div class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-blue-100 text-sm font-medium mb-1">Total de Simulados</p>
+            <h3 class="text-4xl font-bold text-white"><span id="totalSimulados">0</span></h3>
+          </div>
+          <div class="bg-blue-500/30 rounded-xl p-3">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disponíveis Card -->
+      <div class="bg-gradient-to-br from-green-600 to-green-700 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-green-100 text-sm font-medium mb-1">Disponíveis</p>
+            <h3 class="text-4xl font-bold text-white"><span id="disponiveis">0</span></h3>
+          </div>
+          <div class="bg-green-500/30 rounded-xl p-3">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concluídos Card -->
+      <div class="bg-gradient-to-br from-purple-600 to-purple-700 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-purple-100 text-sm font-medium mb-1">Concluídos</p>
+            <h3 class="text-4xl font-bold text-white"><span id="concluidos">0</span></h3>
+          </div>
+          <div class="bg-purple-500/30 rounded-xl p-3">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulados Grid (Preline Cards) -->
+    <div id="simuladosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20">
+      <div class="inline-flex items-center justify-center w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full mb-4">
+        <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-2">Nenhum simulado encontrado</h3>
+      <p class="text-slate-500 dark:text-slate-400">Tente ajustar sua busca ou aguarde novos simulados.</p>
+    </div>
+  </div>
+
+  <!-- Prova View -->
+  <div id="provaView" class="hidden-important">
+    <nav class="sticky top-0 z-50 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 shadow-sm">
+      <div class="w-full px-4 sm:px-6 lg:px-8 py-5">
+        <div class="flex flex-wrap items-center justify-between gap-6 min-h-[5rem]">
+          <div class="flex-1 min-w-[200px] max-w-2xl">
+            <h5 class="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-1.5 leading-tight">Prova em Andamento</h5>
+            <p id="provaStatus" class="text-base text-slate-600 dark:text-slate-400 leading-snug">Etapa 1 de 4</p>
+          </div>
+          <div class="flex items-center gap-4 flex-shrink-0 flex-wrap justify-end">
+            <button id="voltarMenuBtn" class="hidden-important inline-flex items-center justify-center gap-3 px-6 py-3.5 text-base font-medium text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:ring-green-300 rounded-xl transition-all shadow-lg whitespace-nowrap min-h-[3rem]">
+              <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+              </svg>
+              <span class="leading-none">Voltar ao Menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <script src="./public/flowbite.js"></script>
+  <script src="./public/preline.js"></script>
+  <script type="module">
+    const mainDashboard = document.getElementById('mainDashboard')
+    const provaView = document.getElementById('provaView')
+    const simuladosGrid = document.getElementById('simuladosGrid')
+    const emptyState = document.getElementById('emptyState')
+    const endBtn = document.getElementById('endBtn')
+    const voltarMenuBtn = document.getElementById('voltarMenuBtn')
+    const voltarMenuBtnHeader = document.getElementById('voltarMenuBtnHeader')
+    const provaStatus = document.getElementById('provaStatus')
+    const totalSimuladosEl = document.getElementById('totalSimulados')
+    const disponiveisEl = document.getElementById('disponiveis')
+    const concluidosEl = document.getElementById('concluidos')
+    const themeToggle = document.getElementById('themeToggle')
+    const darkIcon = document.getElementById('theme-toggle-dark-icon')
+    const lightIcon = document.getElementById('theme-toggle-light-icon')
+
+    let config = null
+    let currentSimuladoIndex = -1
+    let completedSimulados = new Set()
+    let allSimulados = []
+
+    const colors = [
+      { bg: 'bg-gradient-to-br from-blue-500 to-blue-600', badge: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300' },
+      { bg: 'bg-gradient-to-br from-purple-500 to-purple-600', badge: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300' },
+      { bg: 'bg-gradient-to-br from-green-500 to-green-600', badge: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300' },
+      { bg: 'bg-gradient-to-br from-yellow-500 to-yellow-600', badge: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300' },
+      { bg: 'bg-gradient-to-br from-red-500 to-red-600', badge: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300' },
+      { bg: 'bg-gradient-to-br from-indigo-500 to-indigo-600', badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300' },
+      { bg: 'bg-gradient-to-br from-pink-500 to-pink-600', badge: 'bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-300' }
+    ]
+
+    // Dark mode toggle
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark')
+      lightIcon.classList.remove('hidden')
+    } else {
+      darkIcon.classList.remove('hidden')
+    }
+
+    themeToggle.addEventListener('click', () => {
+      darkIcon.classList.toggle('hidden')
+      lightIcon.classList.toggle('hidden')
+
+      if (localStorage.getItem('color-theme')) {
+        if (localStorage.getItem('color-theme') === 'light') {
+          document.documentElement.classList.add('dark')
+          localStorage.setItem('color-theme', 'dark')
+        } else {
+          document.documentElement.classList.remove('dark')
+          localStorage.setItem('color-theme', 'light')
+        }
+      } else {
+        if (document.documentElement.classList.contains('dark')) {
+          document.documentElement.classList.remove('dark')
+          localStorage.setItem('color-theme', 'light')
+        } else {
+          document.documentElement.classList.add('dark')
+          localStorage.setItem('color-theme', 'dark')
+        }
+      }
+    })
+
+    function enterMenu() {
+      mainDashboard.classList.remove('hidden-important')
+      provaView.classList.add('hidden-important')
+      endBtn.classList.remove('hidden')
+      updateStats()
+    }
+
+    function enterProvaFlow() {
+      mainDashboard.classList.add('hidden-important')
+      provaView.classList.remove('hidden-important')
+      endBtn.classList.add('hidden')
+      voltarMenuBtn.classList.add('hidden-important')
+    }
+
+    function updateStats() {
+      const total = allSimulados.length
+      const concluido = completedSimulados.size
+      const disponivel = total - concluido
+      totalSimuladosEl.textContent = total
+      disponiveisEl.textContent = disponivel
+      concluidosEl.textContent = concluido
+    }
+
+    function renderSimulados() {
+      simuladosGrid.innerHTML = ''
+      const available = allSimulados.filter((_, i) => !completedSimulados.has(i))
+
+      if (available.length === 0) {
+        emptyState.classList.remove('hidden')
+        simuladosGrid.classList.add('hidden')
+        return
+      }
+
+      emptyState.classList.add('hidden')
+      simuladosGrid.classList.remove('hidden')
+
+      available.forEach(sim => {
+        const colorScheme = colors[sim.index % colors.length]
+        const card = document.createElement('div')
+        card.className = 'group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer hover:-translate-y-1'
+        card.innerHTML = `
+          <div class="${colorScheme.bg} p-6 text-white">
+            <div class="flex items-center justify-between mb-3">
+              <svg class="w-10 h-10 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/20 backdrop-blur-sm">
+                4 etapas
+              </span>
+            </div>
+            <h5 class="text-xl font-bold mb-1">${sim.title}</h5>
+            <p class="text-sm opacity-90">Clique para iniciar</p>
+          </div>
+          <div class="p-4 bg-slate-50 dark:bg-slate-750 border-t border-slate-100 dark:border-slate-700">
+            <span class="${colorScheme.badge} text-xs font-medium px-2.5 py-1 rounded-lg">Disponível</span>
+          </div>
+        `
+        card.addEventListener('click', async () => {
+          currentSimuladoIndex = sim.index
+          enterProvaFlow()
+          try {
+            await window.provas.startExam(sim.url)
+            provaStatus.textContent = `${sim.title} - Etapa 1 de 4`
+          } catch (e) {
+            alert('Erro: ' + e.message)
+            enterMenu()
+          }
+        })
+        simuladosGrid.appendChild(card)
+      })
+
+      // Re-init Preline components after dynamic render
+      if (window.HSStaticMethods) {
+        window.HSStaticMethods.autoInit()
+      }
+    }
+
+    try {
+      config = await window.provas.getLinks()
+      if (!config || !config.links || config.links.length === 0) throw new Error('Nenhum link configurado')
+      allSimulados = config.links.map((url, i) => ({ title: `Simulado ${i + 1}`, url, index: i }))
+      renderSimulados()
+      enterMenu()
+
+      // Configurar estado inicial do botão Encerrar (bloqueado por padrão)
+      console.log('[RENDERER] 🚀 Configurando estado inicial do botão Encerrar (bloqueado)')
+      endBtn.disabled = true
+      endBtn.classList.add('opacity-50', 'cursor-not-allowed')
+      endBtn.title = 'Encerramento bloqueado pelo admin (aguarde liberação)'
+    } catch (error) {
+      alert('Erro: ' + error.message)
+    }
+
+    window.provas.onStepChange(step => {
+      const sim = allSimulados.find(s => s.index === currentSimuladoIndex)
+      const title = sim ? sim.title : 'Prova'
+      if (step === 1) {
+        provaStatus.textContent = `${title} - Etapa 1 de 4`
+        voltarMenuBtn.classList.add('hidden-important')
+        voltarMenuBtnHeader.classList.add('hidden')
+      } else if (step === 4) {
+        provaStatus.textContent = `${title} - Concluído!`
+        voltarMenuBtn.classList.remove('hidden-important')
+        voltarMenuBtnHeader.classList.remove('hidden')
+      } else {
+        provaStatus.textContent = `${title} - Etapa ${step} de 4`
+        voltarMenuBtn.classList.add('hidden-important')
+        voltarMenuBtnHeader.classList.add('hidden')
+      }
+    })
+
+    const handleVoltarMenu = async () => {
+      if (currentSimuladoIndex >= 0) completedSimulados.add(currentSimuladoIndex)
+      await window.provas.resetProva()
+      currentSimuladoIndex = -1
+      renderSimulados()
+      enterMenu()
+    }
+
+    voltarMenuBtn.addEventListener('click', handleVoltarMenu)
+    voltarMenuBtnHeader.addEventListener('click', handleVoltarMenu)
+
+    // Escutar mudanças remotas no allowExit
+    window.provas.onAllowExitChanged(allowExit => {
+      console.log('[RENDERER] 🔄 allowExit mudou para:', allowExit)
+      if (allowExit) {
+        endBtn.disabled = false
+        endBtn.classList.remove('opacity-50', 'cursor-not-allowed')
+        endBtn.title = 'Encerrar aplicação (habilitado pelo admin)'
+      } else {
+        endBtn.disabled = true
+        endBtn.classList.add('opacity-50', 'cursor-not-allowed')
+        endBtn.title = 'Encerramento bloqueado pelo admin'
+      }
+    })
+
+    endBtn.addEventListener('click', async () => {
+      await window.provas.requestClose()
+    })
+  </script>
+</body>
+</html>

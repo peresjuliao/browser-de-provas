@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom utility for hiding elements with !important */
+.hidden-important {
+  display: none !important;
+}
+
+/* Argon-inspired gradients */
+.gradient-primary {
+  background: linear-gradient(87deg, #5e72e4 0, #825ee4 100%);
+}
+
+.gradient-success {
+  background: linear-gradient(87deg, #2dce89 0, #2dcecc 100%);
+}
+
+.gradient-info {
+  background: linear-gradient(87deg, #11cdef 0, #1171ef 100%);
+}
+
+.gradient-warning {
+  background: linear-gradient(87deg, #fb6340 0, #fbb140 100%);
+}
+
+.gradient-danger {
+  background: linear-gradient(87deg, #f5365c 0, #f56036 100%);
+}

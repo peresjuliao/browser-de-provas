@@ -1,0 +1,60 @@
+{
+  "name": "bloqueio-navegador",
+  "version": "0.1.0",
+  "description": "Browser de Provas (somente Google Forms) em Electron",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "tw:build": "npx tailwindcss -i ./src/styles.css -o ./public/tailwind.css --minify",
+    "tw:dev": "npx tailwindcss -i ./src/styles.css -o ./public/tailwind.css --watch",
+    "start": "npm run tw:build && electron .",
+    "dev": "npm run tw:dev & electron .",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npm run tw:build && electron-builder --win --x64",
+    "build:dir": "npm run tw:build && electron-builder --win --x64 --dir"
+  },
+  "build": {
+    "appId": "com.techlead.browser-provas",
+    "productName": "Browser de Provas",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Browser de Provas"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "public/**/*",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "author": "Equipe TechLead - Peres",
+  "license": "MIT",
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "electron": "^38.2.0",
+    "electron-builder": "^26.0.12",
+    "flowbite": "^3.1.2",
+    "postcss": "^8.5.6",
+    "preline": "^3.2.3",
+    "tailwindcss": "^3.4.18"
+  },
+  "dependencies": {
+    "firebase": "^12.3.0"
+  }
+}
